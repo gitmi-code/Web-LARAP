@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HBD Bang Koding Dari Micola</title>
+    <!-- Google Fonts untuk tampilan tipografi lebih modern -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Animate.css untuk animasi masuk -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+    <!-- Menghubungkan ke file CSS eksternal -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Overlay gelap tipis agar teks pada kartu tetap kontras -->
+    <div class="bg-overlay"></div>
+
+    <!-- Dekorasi Balon Melayang -->
+    <div class="balloons-container" aria-hidden="true">
+      <div class="balloon">🎈</div>
+      <div class="balloon">🎉</div>
+      <div class="balloon">✨</div>
+      <div class="balloon">🎂</div>
+      <div class="balloon">🎈</div>
+    </div>
+
+    <!-- Kartu Ucapan Utama -->
+    <main class="card animate__animated animate__backInDown" id="kartu">
+      <div class="badge">SPECIAL DAY</div>
+      <h1 class="title-sub">Happy Birthday</h1>
+      <h2 class="title-main animate__animated animate__pulse animate__infinite">
+        Bang Koding
+      </h2>
+      <p class="subtitle">Ada pesan spesial nih buat lu hari ini...</p>
+
+      <button
+        class="btn btn-primary animate__animated animate__delay-1s animate__tada"
+        onclick="ubahKartu()"
+      >
+        🎁 Klik Disini Bro!
+      </button>
+    </main>
+
+    <!-- Library Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/@tsparticles/confetti@3.0.3/tsparticles.confetti.bundle.min.js"></script>
+
+    <!-- Logika Interaktif JavaScript -->
+    <script>
+      // Fungsi untuk memicu ledakan confetti
+      function tembakConfetti() {
+        confetti({
+          particleCount: 100,
+          spread: 70,
+          origin: { y: 0.6 },
+        });
+      }
+
+      // Jalankan confetti pertama kali saat halaman dimuat
+      window.onload = () => {
+        tembakConfetti();
+      };
+
+      const kartu = document.getElementById("kartu");
+      const pesanUcapan =
+        "Selamat ulang tahun, bro! Semoga tahun ini makin banyak kebahagiaan, rezeki lancar, codingan bebas error, dan segala impian jadi kenyataan. Semoga kita terus bisa bareng-bareng, seru-seruan, dan saling dukung ya! 🎉🎂";
+
+      // Efek mengetik teks satu per satu
+      function ketikPesan(teks, elemenTarget, kecepatan = 35) {
+        let i = 0;
+        elemenTarget.innerHTML = "";
+        const interval = setInterval(() => {
+          if (i < teks.length) {
+            elemenTarget.innerHTML += teks.charAt(i);
+            i++;
+          } else {
+            clearInterval(interval);
+          }
+        }, kecepatan);
+      }
+
+      // Mengubah tampilan kartu saat tombol diklik
+      function ubahKartu() {
+        tembakConfetti();
+
+        kartu.classList.remove("animate__backInDown");
+        kartu.classList.add("animate__zoomIn");
+
+        kartu.innerHTML = `
+          <div class="cake-icon animate__animated animate__bounceIn">🎂</div>
+          <p class="message-text" id="teks-ucapan"></p>
+          <h3 class="sender animate__animated animate__fadeIn animate__delay-2s">
+            - Dari : Micola Arighi -
+          </h3>
+          <div class="btn-group">
+            <button class="btn btn-confetti" onclick="tembakConfetti()">
+              🎊 Lagi!
+            </button>
+            <button class="btn btn-secondary" onclick="refresh()">
+              Tutup
+            </button>
+          </div>
+        `;
+
+        const elemenTeks = document.getElementById("teks-ucapan");
+        ketikPesan(pesanUcapan, elemenTeks, 30);
+      }
+
+      function refresh() {
+        location.reload();
+      }
+    </script>
+  </body>
+</html>
