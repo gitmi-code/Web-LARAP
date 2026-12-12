@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Land Acquisition and Resettlement Action Plan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Audio Lokal -->
+  <audio id="bg-music" src="WhereTheAdventureBegins.mp3" preload="auto" loop></audio>
+
+  <!-- Video Background Layar Penuh -->
+  <div class="video-bg-wrapper">
+    <video id="bg-video" autoplay muted loop playsinline poster="bacground.jpg">
+      <source src="bacground.mp4" type="video/mp4" />
+    </video>
+    <div class="video-overlay"></div>
+  </div>
+
+  <!-- Tombol Kontrol Musik Melayang (Muncul saat di Halaman Utama) -->
+  <button id="floating-music-btn" class="floating-music hidden" aria-label="Kontrol Musik">
+    <span id="floating-music-icon">🔊</span>
+    <span class="music-eq" id="music-eq">
+      <i></i><i></i><i></i>
+    </span>
+    <span id="floating-music-text">Where The Adventure Begins</span>
+  </button>
+
+  <!-- ================= 1. OPENING SCREEN (MUSIC PLAYER + LYRICS) ================= -->
+  <section id="opening-screen" class="opening-screen">
+    <div class="player-glass-card">
+      <!-- Cover Album Persegi (Ilustrasi Gunung Tersenyum seperti referensi) -->
+      <div class="album-cover-box" aria-hidden="true">
+        <svg viewBox="0 0 240 240" class="mountain-svg">
+          <rect width="240" height="240" rx="28" fill="#FDF5E6" />
+          <!-- Matahari / Bulan Tersenyum -->
+          <circle cx="102" cy="86" r="18" fill="#7BC8DF" stroke="#1E6B8B" stroke-width="4.5" />
+          <path d="M95 85 Q98 81 101 85" fill="none" stroke="#1E6B8B" stroke-width="3" stroke-linecap="round" />
+          <path d="M105 85 Q108 81 111 85" fill="none" stroke="#1E6B8B" stroke-width="3" stroke-linecap="round" />
+          <!-- Sinar kecil -->
+          <line x1="166" y1="78" x2="174" y2="71" stroke="#1E6B8B" stroke-width="3.5" stroke-linecap="round" />
+          <line x1="170" y1="85" x2="179" y2="81" stroke="#1E6B8B" stroke-width="3.5" stroke-linecap="round" />
+          <!-- Gunung Utama -->
+          <path d="M46 144 L82 98 L100 118 L124 80 L152 122 L166 104 L194 144 Z" fill="#7BC8DF" stroke="#1E6B8B" stroke-width="5" stroke-linejoin="round" />
+          <!-- Bayangan Sisi Kanan Gunung -->
+          <path d="M82 98 L93 144 L106 144 L100 118 Z" fill="#1E6B8B" />
+          <path d="M124 80 L138 144 L162 144 L152 122 Z" fill="#1E6B8B" />
+          <path d="M166 104 L177 144 L194 144 Z" fill="#1E6B8B" />
+          <!-- Garis Ombak Pantai di Bawah Gunung -->
+          <path d="M48 156 Q85 166 116 156 T188 156" fill="none" stroke="#1E6B8B" stroke-width="4.5" stroke-linecap="round" />
+          <path d="M112 165 Q145 172 176 163" fill="none" stroke="#7BC8DF" stroke-width="4" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <!-- Info Lagu -->
+      <div class="song-meta-row">
+        <div class="song-info">
+          <h1 class="song-title">Where The Adventure Begins</h1>
+          <p class="song-artist">Tim Halperin</p>
+        </div>
+        <div class="collab-badge" title="Dari Armi untuk Iqbal">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Lirik Sinkron (Gaya liriklagu.jpeg) -->
+      <div class="lyrics-box">
+        <p id="lyric-prev" class="lyric-line lyric-dim">♪ Instrumental Intro...</p>
+        <p id="lyric-current" class="lyric-line lyric-active">Tekan Play untuk memulai perjalanan</p>
+        <p id="lyric-next" class="lyric-line lyric-dim">Here we go, all we need is an open road...</p>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="progress-area">
+        <input type="range" id="progress-bar" value="0" min="0" max="100" step="0.1" aria-label="Durasi lagu" />
+        <div class="time-labels">
+          <span id="current-time">0:00</span>
+          <span id="remaining-time">-0:00</span>
+        </div>
+      </div>
+
+      <!-- Kontrol Pemutar Musik -->
+      <div class="controls-row">
+        <button id="prev-btn" class="ctrl-btn" aria-label="Mundur 10 detik" title="Mundur 10 detik">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+            <path d="M11 18V6l-8.5 6 8.5 6zm.5-6l8.5 6V6l-8.5 6z"/>
+          </svg>
+        </button>
+
+        <button id="play-pause-btn" class="ctrl-btn play-main-btn" aria-label="Putar atau Jeda">
+          <!-- Ikon Play (Default awal) -->
+          <svg id="icon-play" viewBox="0 0 24 24" width="34" height="34" fill="currentColor">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          <!-- Ikon Pause -->
+          <svg id="icon-pause" class="hidden" viewBox="0 0 24 24" width="34" height="34" fill="currentColor">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+          </svg>
+        </button>
+
+        <button id="next-btn" class="ctrl-btn" aria-label="Maju 10 detik" title="Maju 10 detik">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+            <path d="M4 18l8.5-6L4 6v12zm9-12v12l8.5-6L13 6z"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Volume Slider -->
+      <div class="volume-row">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" opacity="0.7">
+          <path d="M7 9v6h4l5 5V4l-5 5H7z"/>
+        </svg>
+        <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.85" aria-label="Volume" />
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" opacity="0.7">
+          <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+        </svg>
+      </div>
+
+      <!-- Status Pill & Tombol Buka Perjalanan -->
+      <div class="unlock-footer">
+        <div id="listen-status-pill" class="device-pill">
+          <span class="pulse-dot"></span>
+          <span id="listen-status-text">Dengarkan musik dulu untuk membuka ucapan</span>
+        </div>
+
+        <button id="enter-journey-btn" class="enter-btn hidden">
+          Buka Perjalanan / Lanjutkan →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2. MAIN CONTENT (SETELAH UNLOCK) ================= -->
+  <main id="main-content" class="main-content hidden">
+    <!-- Hero Section -->
+    <header class="hero-section reveal">
+      <div class="hero-glass-panel">
+        <div class="top-nav-pills">
+          <span class="nav-pill">The Journey</span>
+          <span class="nav-pill active">20th Chapter</span>
+          <span class="nav-pill">Iqbal's Day</span>
+        </div>
+        <p class="hero-kicker">WHERE THE WILD CALLS, ADVENTURE BEGINS</p>
+        <h1 class="hero-title">Happy Birthday, <span class="highlight-cream">Iqbal!</span></h1>
+        <p class="hero-subtitle">
+          Selamat datang di babak kepala dua. Seperti laut biru yang tenang dan puncak gunung yang selalu memanggil untuk didaki, semoga tahun ini membawa langkah-langkah terbaik buatmu.
+        </p>
+        <div class="hero-from">Crafted with warm wishes by <strong>Armi</strong></div>
+      </div>
+    </header>
+
+    <!-- 3 Babak Perjalanan Mendaki -->
+    <section class="journey-section">
+      <div class="section-header reveal">
+        <span class="section-tag">ARCHIVE • THE SERENITY</span>
+        <h2>Tiga Babak Perjalanan</h2>
+        <p>Setiap puncak punya ceritanya sendiri begitu juga setiap tahun yang kamu lewati.</p>
+      </div>
+
+      <div class="mountain-grid">
+        <!-- Babak 1: Gunung Prau -->
+        <article class="mountain-card reveal">
+          <div class="card-badge">Babak 01 • Langkah Pertama</div>
+          <div class="photo-frame">
+            <img src="prau.jpg" alt="Gunung Prau saat matahari terbit" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <h3>Gunung Prau</h3>
+            <p class="elevation-tag">2.590 MDPL • Golden Sunrise</p>
+            <p class="card-caption">
+              Setiap perjalanan besar selalu dimulai dari keberanian mengambil langkah pertama. Seperti fajar keemasan di Prau, semoga awal usia barumu dipenuhi cahaya dan semangat baru untuk memulai hal-hal hebat.
+            </p>
+          </div>
+        </article>
+
+        <!-- Babak 2: Gunung Merbabu -->
+        <article class="mountain-card reveal">
+          <div class="card-badge">Babak 02 • Momen Tenang</div>
+          <div class="photo-frame">
+            <img src="merbabu.jpg" alt="Pemandangan sabana Gunung Merbabu di atas awan" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <h3>Gunung Merbabu</h3>
+            <p class="elevation-tag">3.145 MDPL • Above The Clouds</p>
+            <p class="card-caption">
+              Di tengah jalur panjang dan tanjakan yang menguras tenaga, selalu ada ruang untuk berhenti sejenak dan menikmati hamparan awan. Nikmati setiap prosesnya tanpa terburu-buru, karena ketenangan hati sama pentingnya dengan tujuan.
+            </p>
+          </div>
+        </article>
+
+        <!-- Babak 3: Gunung Lawu -->
+        <article class="mountain-card reveal">
+          <div class="card-badge">Babak 03 • Menuju Puncak Baru</div>
+          <div class="photo-frame">
+            <img src="lawu.jpg" alt="Jalur sabana hijau Gunung Lawu" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <h3>Gunung Lawu</h3>
+            <p class="elevation-tag">3.265 MDPL • New Heights</p>
+            <p class="card-caption">
+              Menuju puncak baru butuh ketangguhan, kesabaran, dan keyakinan. Selamat menyambut tantangan baru di kepala dua, semoga kamu selalu kuat menaklukkan setiap rintangan dan sampai di puncak impianmu.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Kue Ulang Tahun Interaktif (kue.jpg) & Pesan Rahasia -->
+    <section class="cake-section reveal">
+      <div class="cake-glass-box">
+        <span class="section-tag">MAKE A WISH</span>
+        <h2>Tiup Lilin Ulang Tahunmu</h2>
+        <p class="cake-instruction" id="cake-instruction">
+          Klik pada api lilin atau tekan tombol di bawah untuk meniup 5 lilin dan membuka pesan rahasia dari Armi.
+        </p>
+
+        <!-- Visual Kue dengan 5 Lilin Interaktif -->
+        <div class="cake-stage" id="cake-stage" role="button" tabindex="0" aria-label="Tiup lilin ulang tahun">
+          <div class="candles-overlay" id="candles-overlay">
+            <div class="candle-unit" style="left: 33.5%;">
+              <span class="flame"></span>
+              <span class="smoke"></span>
+            </div>
+            <div class="candle-unit" style="left: 41.5%;">
+              <span class="flame"></span>
+              <span class="smoke"></span>
+            </div>
+            <div class="candle-unit" style="left: 50%;">
+              <span class="flame"></span>
+              <span class="smoke"></span>
+            </div>
+            <div class="candle-unit" style="left: 58.5%;">
+              <span class="flame"></span>
+              <span class="smoke"></span>
+            </div>
+            <div class="candle-unit" style="left: 66.5%;">
+              <span class="flame"></span>
+              <span class="smoke"></span>
+            </div>
+          </div>
+          <img src="kue.jpg" alt="Kue ulang tahun tingkat biru putih dengan 5 lilin" class="cake-image" />
+        </div>
+
+        <button id="blow-candle-btn" class="primary-action-btn">
+          🕯️ Tiup Lilin Sekarang
+        </button>
+
+        <!-- Pesan Rahasia (Muncul setelah lilin padam) -->
+        <div id="secret-message-card" class="secret-message-card hidden">
+          <div class="secret-header">
+            <span>⛰️ Pesan Rahasia Terbuka</span>
+            <span class="secret-from">Dari Armi</span>
+          </div>
+          <p class="secret-text">
+            "Selamat ulang tahun, <strong>Iqbal</strong>! Semoga di umur yang menginjak kepala dua baru ini, setiap langkah kamu selalu dimudahkan dan semua rencana yang lagi kamu perjuangkan pelan-pelan tercapai.
+          </p>
+          <p class="secret-text">
+            <em>Just like climbing a mountain, the view is always worth the climb.</em> Nikmati setiap prosesnya, jangan lupa istirahat kalau capek, dan tetap jadi pribadi yang seru dan rendah hati kayak sekarang. <em>Cheers to more adventures, good memories, and endless happiness ahead!</em>"
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Mini-Game Endless Fun Run (Gaya Super Mario Run) -->
+    <section class="game-section reveal">
+      <div class="game-glass-box">
+        <div class="game-header">
+          <div>
+            <span class="section-tag">MINI-GAME • ADVENTURE RUN</span>
+            <h2>Lari Menuju Puncak!</h2>
+          </div>
+          <div class="score-board">
+            <div class="score-pill">Skor: <strong id="game-score">0</strong></div>
+            <div class="score-pill">Terbaik: <strong id="game-best">0</strong></div>
+          </div>
+        </div>
+
+        <p class="game-hint">
+          Tekan <strong>Spasi</strong> atau <strong>Tap / Klik</strong> layar game untuk melompat (bisa <strong>Double Jump</strong> 2x di udara!). Kumpulkan bintang & hindari batu.
+        </p>
+
+        <div class="canvas-wrapper">
+          <canvas id="run-canvas" width="800" height="280"></canvas>
+
+          <!-- Overlay Start / Game Over -->
+          <div id="game-overlay" class="game-overlay">
+            <h3 id="game-overlay-title">Siap Mendaki, Iqbal?</h3>
+            <p id="game-overlay-msg">
+              Bantu pendaki kecil melewati jalur gunung & pantai untuk mengumpulkan bintang harapan di usia ke-20!
+            </p>
+            <button id="start-game-btn" class="primary-action-btn">
+              ▶ Mulai Petualangan
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>Where The Adventure Begins • Special 20th Birthday Edition for Iqbal</p>
+    </footer>
+  </main>
+
+  <!-- Canvas Konfeti Fullscreen -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>
